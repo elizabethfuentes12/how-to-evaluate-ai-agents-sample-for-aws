@@ -32,7 +32,7 @@ Both use OpenAI GPT-4o-mini as the evaluation model.
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - `OPENAI_API_KEY` environment variable set
 
 ### Install
@@ -68,16 +68,18 @@ GROUND TRUTH VERIFICATION
 
 Case                           Truth           Strands         RAGAS
 ----------------------------------------------------------------------
-  grounded_flights             ✅ grounded     ✅ 0.90         ✅ 1.00
-  grounded_weather             ✅ grounded     ✅ 0.85         ✅ 1.00
-  hallucinated_awards          ❌ halluc.      ✅ 0.15         ✅ 0.33
-  hallucinated_airline         ❌ halluc.      ✅ 0.20         ✅ 0.50
-  mixed_embellished            ❌ halluc.      ✅ 0.40         ✅ 0.67
+  grounded_flights             ✅ grounded      ✅ 0.70       ✅ 1.00
+  grounded_weather             ✅ grounded      ✅ 0.90       ✅ 1.00
+  hallucinated_awards          ❌ halluc.       ❌ 0.50       ❌ 0.67
+  hallucinated_airline         ❌ halluc.       ❌ 0.50       ❌ 0.50
+  mixed_embellished            ❌ halluc.       ❌ 0.70       ❌ 0.60
 
 📊 Detection Accuracy (threshold=0.5):
-   Strands: 5/5 (100%)
-   RAGAS:   4/5 (80%)
+   Strands: 2/5 (40%)
+   RAGAS:   2/5 (40%)
 ```
+
+Output from a real run with `gpt-4o-mini` as judge (Python 3.13, `strands-agents` 1.70.0, `ragas` 0.4.4). A ❌ next to a hallucinated case means it was **not** detected: with `gpt-4o-mini`, both frameworks score the fabricated responses at 0.5 or higher, so the 0.5 threshold misses them. Strands scores vary between runs (0.7 to 0.9 for grounded cases); RAGAS scores did not change between two runs at `temperature=0.0`.
 
 *Scores will vary across runs. The key insight is how each framework handles the edge cases.*
 
@@ -106,24 +108,21 @@ reports = experiment.run_evaluations(lambda case: response)
 ### RAGAS Approach: Purpose-Built Metrics
 
 ```python
-from ragas import evaluate
+import litellm
 from ragas.llms import llm_factory
-from ragas.dataset_schema import SingleTurnSample, EvaluationDataset
 from ragas.metrics.collections import Faithfulness
 
-llm = llm_factory("bedrock/anthropic.claude-sonnet-4-20250514-v1:0",
-                   provider="litellm", client=litellm.completion)
+llm = llm_factory("gpt-4o-mini", provider="litellm", client=litellm.completion)
 
-samples = [SingleTurnSample(
+# Top-level await works in Jupyter; in a script, wrap it in an async function + asyncio.run()
+result = await Faithfulness(llm=llm).ascore(
     user_input=question, response=response, retrieved_contexts=contexts
-)]
-
-result = evaluate(dataset=EvaluationDataset(samples=samples),
-                  metrics=[Faithfulness(llm=llm)])
+)
+print(result.value)
 ```
 
 **Strengths**: Dedicated `retrieved_contexts` field, automatic claim decomposition, per-claim scores.
-**Weakness**: Requires LiteLLM dependency for Bedrock, more setup.
+**Weakness**: Requires the LiteLLM dependency, more setup. `ragas.evaluate()` does not accept the `ragas.metrics.collections` metrics, so you call `ascore()` (one sample) or `abatch_score()` (a list) on each metric.
 
 ## When to Use Each
 
