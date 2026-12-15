@@ -32,7 +32,7 @@ Both use OpenAI GPT-4o-mini as the evaluation model.
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.12+
 - `OPENAI_API_KEY` environment variable set
 
 ### Install
@@ -106,24 +106,20 @@ reports = experiment.run_evaluations(lambda case: response)
 ### RAGAS Approach: Purpose-Built Metrics
 
 ```python
-from ragas import evaluate
+import litellm
 from ragas.llms import llm_factory
-from ragas.dataset_schema import SingleTurnSample, EvaluationDataset
 from ragas.metrics.collections import Faithfulness
 
-llm = llm_factory("bedrock/anthropic.claude-sonnet-4-20250514-v1:0",
-                   provider="litellm", client=litellm.completion)
+llm = llm_factory("gpt-4o-mini", provider="litellm", client=litellm.completion)
 
-samples = [SingleTurnSample(
+result = await Faithfulness(llm=llm).ascore(
     user_input=question, response=response, retrieved_contexts=contexts
-)]
-
-result = evaluate(dataset=EvaluationDataset(samples=samples),
-                  metrics=[Faithfulness(llm=llm)])
+)
+print(result.value)
 ```
 
 **Strengths**: Dedicated `retrieved_contexts` field, automatic claim decomposition, per-claim scores.
-**Weakness**: Requires LiteLLM dependency for Bedrock, more setup.
+**Weakness**: Requires the LiteLLM dependency, more setup. `ragas.evaluate()` does not accept the `ragas.metrics.collections` metrics, so you call `ascore()` on each metric.
 
 ## When to Use Each
 
