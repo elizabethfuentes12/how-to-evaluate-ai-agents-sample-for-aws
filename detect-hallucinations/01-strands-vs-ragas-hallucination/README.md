@@ -32,7 +32,7 @@ Both use OpenAI GPT-4o-mini as the evaluation model.
 
 ### Prerequisites
 
-- Python 3.12+
+- Python 3.10+
 - `OPENAI_API_KEY` environment variable set
 
 ### Install
@@ -68,16 +68,18 @@ GROUND TRUTH VERIFICATION
 
 Case                           Truth           Strands         RAGAS
 ----------------------------------------------------------------------
-  grounded_flights             ✅ grounded     ✅ 0.90         ✅ 1.00
-  grounded_weather             ✅ grounded     ✅ 0.85         ✅ 1.00
-  hallucinated_awards          ❌ halluc.      ✅ 0.15         ✅ 0.33
-  hallucinated_airline         ❌ halluc.      ✅ 0.20         ✅ 0.50
-  mixed_embellished            ❌ halluc.      ✅ 0.40         ✅ 0.67
+  grounded_flights             ✅ grounded      ✅ 0.70       ✅ 1.00
+  grounded_weather             ✅ grounded      ✅ 0.90       ✅ 1.00
+  hallucinated_awards          ❌ halluc.       ❌ 0.50       ❌ 0.67
+  hallucinated_airline         ❌ halluc.       ❌ 0.50       ❌ 0.50
+  mixed_embellished            ❌ halluc.       ❌ 0.70       ❌ 0.60
 
 📊 Detection Accuracy (threshold=0.5):
-   Strands: 5/5 (100%)
-   RAGAS:   4/5 (80%)
+   Strands: 2/5 (40%)
+   RAGAS:   2/5 (40%)
 ```
+
+Output from a real run with `gpt-4o-mini` as judge (Python 3.13, `strands-agents` 1.70.0, `ragas` 0.4.4). A ❌ next to a hallucinated case means it was **not** detected: with `gpt-4o-mini`, both frameworks score the fabricated responses at 0.5 or higher, so the 0.5 threshold misses them. Strands scores vary between runs (0.7 to 0.9 for grounded cases); RAGAS scores did not change between two runs at `temperature=0.0`.
 
 *Scores will vary across runs. The key insight is how each framework handles the edge cases.*
 
