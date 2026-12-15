@@ -1,8 +1,9 @@
 strands-agents[openai]==1.69.0
 strands-agents-evals==1.13.2
 ragas==0.4.4
-litellm==1.113.5
+litellm==1.112.3
 boto3==1.45.0
 matplotlib==3.11.2
 python-dotenv==1.2.4
 nest-asyncio==1.6.0
+pandas==3.1.2
