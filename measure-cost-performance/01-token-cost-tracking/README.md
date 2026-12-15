@@ -13,7 +13,7 @@ Based on: [Don't Break the Cache](https://arxiv.org/abs/2601.06007) (Jan 2026)
 
 ## Run the Demo
 
-Requires Python 3.10+ and the `OPENAI_API_KEY` environment variable (the agent uses `gpt-4o-mini`). Install with `pip install -r requirements.txt`.
+Requires Python 3.11+ and the `OPENAI_API_KEY` environment variable (the agent uses `gpt-4o-mini`). Install with `pip install -r requirements.txt`.
 
 Open `01-token-cost-tracking.ipynb`. Runs 3 queries and shows token usage, latency (wall-clock), and cost. Prices in the notebook are OpenAI list prices per 1M tokens (gpt-4o-mini: $0.15 input, $0.60 output).
 
