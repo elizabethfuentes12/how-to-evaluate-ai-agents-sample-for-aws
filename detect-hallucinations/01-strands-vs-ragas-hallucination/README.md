@@ -32,7 +32,7 @@ Both use OpenAI GPT-4o-mini as the evaluation model.
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - `OPENAI_API_KEY` environment variable set
 
 ### Install

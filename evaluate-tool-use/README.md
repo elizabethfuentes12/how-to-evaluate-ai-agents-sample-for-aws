@@ -1,6 +1,6 @@
 # Evaluate AI Agent Tool Use
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
+[![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
 
 Tool use evaluation measures whether an AI agent selects the right tools and passes correct parameters. A wrong tool call can trigger real-world side effects: booking the wrong hotel, querying the wrong API, or sending data to the wrong service.
 
@@ -37,5 +37,5 @@ This section implements three evaluation techniques, from deterministic checks (
 cd evaluate-tool-use
 python3 -m venv .venv
 source .venv/bin/activate
-pip install strands-agents[openai] strands-agents-evals boto3 matplotlib nest-asyncio
+pip install "strands-agents[openai]" strands-agents-evals boto3 matplotlib nest-asyncio
 ```

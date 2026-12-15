@@ -1,6 +1,6 @@
 # Evaluate AI Agent Resilience
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
+[![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
 
 Resilience evaluation checks whether an AI agent still works when the world stops being perfect: a tool times out, an API returns half a response, or a user actively tries to break it. Standard evaluations only test the happy path, so they pass right up until production, where none of those assumptions hold.
 
@@ -31,7 +31,7 @@ This section implements two resilience techniques using [Strands Evals 1.0](http
 cd evaluate-resilience
 python3 -m venv .venv
 source .venv/bin/activate
-pip install strands-agents[openai] strands-agents-evals>=1.0.0 boto3 nest-asyncio
+pip install "strands-agents[openai]" "strands-agents-evals>=1.0.0" boto3 nest-asyncio
 ```
 
 > Demos default to `gpt-4o-mini` (set `OPENAI_API_KEY`). Switch to Amazon Bedrock with `BedrockModel`; see [Strands Model Providers](https://strandsagents.com/latest/user-guide/concepts/model-providers/).

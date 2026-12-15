@@ -1,6 +1,6 @@
 # Evaluate AI Agents with Strands
 
-[![License](https://img.shields.io/badge/License-MIT--0-blue.svg?style=for-the-badge)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python)](https://python.org) [![AWS Bedrock](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/bedrock/) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-blue.svg?style=for-the-badge)](https://strandsagents.com)
+[![License](https://img.shields.io/badge/License-MIT--0-blue.svg?style=for-the-badge)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=for-the-badge&logo=python)](https://python.org) [![AWS Bedrock](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/bedrock/) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-blue.svg?style=for-the-badge)](https://strandsagents.com)
 
 AI agents return plausible answers while silently failing: wrong tool selection, hallucinated facts, safety drift. These 19 demos use [Strands Agents](https://strandsagents.com) — the only framework with always-on OpenTelemetry tracing, 10+ typed lifecycle hooks, and a dedicated evaluation SDK — to implement techniques from 45+ research papers (Oct 2025–Mar 2026) covering LLM-as-judge scoring, trajectory analysis, hallucination detection, cost benchmarks, and safety alignment on AWS Bedrock.
 
@@ -71,7 +71,7 @@ We evaluated 8 agent frameworks specifically for their ability to support **eval
 
 ### Prerequisites
 
-- Python 3.10+ installed locally
+- Python 3.11+ installed locally (matplotlib 3.11 and pandas 3.1 no longer install on 3.10)
 - `OPENAI_API_KEY` environment variable (demos use GPT-4o-mini by default)
 - Basic familiarity with AI agents and tool calling
 
@@ -85,7 +85,7 @@ git clone https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample
 cd how-to-evaluate-ai-agents-sample-for-aws
 
 # 2. Install dependencies for a demo
-cd evaluate-with-llm-judges
+cd evaluate-with-llm-judges/01-rubric-based-evaluation   # each demo has its own requirements.txt
 uv pip install -r requirements.txt
 ```
 

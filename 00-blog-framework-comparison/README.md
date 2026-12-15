@@ -1,6 +1,6 @@
 # How to Evaluate AI Agents - A Head-to-Head Framework Comparison
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/) [![Strands](https://img.shields.io/badge/Strands_Agents-blue.svg?style=flat-square)](https://strandsagents.com)
+[![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/) [![Strands](https://img.shields.io/badge/Strands_Agents-blue.svg?style=flat-square)](https://strandsagents.com)
 
 > **✅ Updated:** This notebook uses **explicit `OpenAIModel`** for Strands Agents to ensure all three frameworks use OpenAI (gpt-4o-mini) for fair comparison. Works in any environment. See [NOTEBOOK_FIX_SUMMARY.md](./NOTEBOOK_FIX_SUMMARY.md) for technical details.
 
@@ -535,9 +535,10 @@ The companion notebook runs all comparisons with live code. You can reproduce ev
 ### Setup
 
 ```bash
-cd blog-framework-comparison
+cd 00-blog-framework-comparison
 python3 -m venv .venv
 source .venv/bin/activate
+pip install --upgrade pip   # pip 23 backtracks for 15+ min on this resolution
 pip install -r requirements.txt
 ```
 
