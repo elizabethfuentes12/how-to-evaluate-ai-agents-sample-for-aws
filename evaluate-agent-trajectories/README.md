@@ -1,6 +1,6 @@
 # Evaluate Agent Trajectories
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
+[![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
 
 Trajectory evaluation scores the step-by-step path an agent takes, not the final answer. An agent can produce the right output through the wrong tools, unnecessary loops, or unsafe intermediate steps. Evaluating trajectories catches these issues.
 
@@ -30,5 +30,5 @@ This section implements three research-backed techniques. Similar patterns apply
 cd evaluate-agent-trajectories
 python3 -m venv .venv
 source .venv/bin/activate
-pip install strands-agents[openai] strands-agents-evals boto3 matplotlib nest-asyncio
+pip install "strands-agents[openai]" strands-agents-evals boto3 matplotlib nest-asyncio
 ```

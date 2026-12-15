@@ -1,6 +1,6 @@
 # Detect AI Agent Hallucinations
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
+[![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
 
 Hallucination detection measures whether an AI agent fabricates information not present in its source context. This is one of the most critical evaluation dimensions: an agent that confidently invents facts is worse than one that says "I don't know."
 

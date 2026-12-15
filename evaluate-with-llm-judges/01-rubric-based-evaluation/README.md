@@ -59,7 +59,7 @@ Learn more: [Strands Agents Evaluation](https://strandsagents.com/latest/user-gu
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - `OPENAI_API_KEY` environment variable set
 
 ### Install
