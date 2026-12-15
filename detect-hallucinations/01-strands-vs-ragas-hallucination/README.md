@@ -112,6 +112,7 @@ from ragas.metrics.collections import Faithfulness
 
 llm = llm_factory("gpt-4o-mini", provider="litellm", client=litellm.completion)
 
+# Top-level await works in Jupyter; in a script, wrap it in an async function + asyncio.run()
 result = await Faithfulness(llm=llm).ascore(
     user_input=question, response=response, retrieved_contexts=contexts
 )
@@ -119,7 +120,7 @@ print(result.value)
 ```
 
 **Strengths**: Dedicated `retrieved_contexts` field, automatic claim decomposition, per-claim scores.
-**Weakness**: Requires the LiteLLM dependency, more setup. `ragas.evaluate()` does not accept the `ragas.metrics.collections` metrics, so you call `ascore()` on each metric.
+**Weakness**: Requires the LiteLLM dependency, more setup. `ragas.evaluate()` does not accept the `ragas.metrics.collections` metrics, so you call `ascore()` (one sample) or `abatch_score()` (a list) on each metric.
 
 ## When to Use Each
 
