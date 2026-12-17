@@ -72,12 +72,12 @@ evaluator = OutputEvaluator(
     rubric="Rate the response on helpfulness (0-1). A helpful response includes "
            "specific flight options with airlines, prices, and times. Penalize "
            "vague or generic responses.",
-    model="us.anthropic.claude-sonnet-4-20250514-v1:0",
+    model="global.anthropic.claude-sonnet-4-6",
 )
 
 experiment = Experiment(cases=cases, evaluators=[evaluator])
 reports = experiment.run_evaluations(lambda case: agent(case.input))
-reports[0].display()
+reports.display()
 ```
 
 ### PydanticAI (10 lines)
@@ -168,7 +168,7 @@ from strands_evals.extractors import tools_use_extractor
 traj_eval = TrajectoryEvaluator(
     rubric="The agent should search for flights first, then check availability. "
            "Calling weather tools is optional but acceptable.",
-    model="us.anthropic.claude-sonnet-4-20250514-v1:0",
+    model="global.anthropic.claude-sonnet-4-6",
 )
 
 cases = [
@@ -314,7 +314,7 @@ hallucination_eval = OutputEvaluator(
            "any fabricated details such as specific prices, dates, or policies "
            "not mentioned in the ground truth. Partially correct responses "
            "should score between 0.3-0.7.",
-    model="us.anthropic.claude-sonnet-4-20250514-v1:0",
+    model="global.anthropic.claude-sonnet-4-6",
 )
 
 experiment = Experiment(cases=cases, evaluators=[hallucination_eval])

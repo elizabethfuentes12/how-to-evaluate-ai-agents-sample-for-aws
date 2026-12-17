@@ -2,11 +2,11 @@
 
 [![License](https://img.shields.io/badge/License-MIT--0-blue.svg?style=for-the-badge)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=for-the-badge&logo=python)](https://python.org) [![AWS Bedrock](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/bedrock/) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-blue.svg?style=for-the-badge)](https://strandsagents.com)
 
-AI agents return plausible answers while silently failing: wrong tool selection, hallucinated facts, safety drift. These 19 demos use [Strands Agents](https://strandsagents.com) — the only framework with always-on OpenTelemetry tracing, 10+ typed lifecycle hooks, and a dedicated evaluation SDK — to implement techniques from 45+ research papers (Oct 2025–Mar 2026) covering LLM-as-judge scoring, trajectory analysis, hallucination detection, cost benchmarks, and safety alignment on AWS Bedrock.
+AI agents return plausible answers while silently failing: wrong tool selection, hallucinated facts, safety drift. These 21 demos use [Strands Agents](https://strandsagents.com) — the only framework with always-on OpenTelemetry tracing, 10+ typed lifecycle hooks, and a dedicated evaluation SDK — to implement techniques from 45+ research papers (Oct 2025–Mar 2026) covering LLM-as-judge scoring, trajectory analysis, hallucination detection, cost benchmarks, and safety alignment on AWS Bedrock.
 
 > **Note:** Code in this repository is provided "as is" and is not officially supported by Amazon. This sample works with [AWS Bedrock](https://aws.amazon.com/bedrock/). The evaluation concepts apply to agents built with LangGraph, PydanticAI, AutoGen, or other frameworks — but Strands makes the instrumentation significantly simpler.
 
-*Last updated: April 2026*
+*Last updated: December 2026*
 
 ---
 
@@ -63,7 +63,7 @@ We evaluated 8 agent frameworks specifically for their ability to support **eval
 | [**evaluate-tool-use**](./evaluate-tool-use/) | Constraint validation, path correctness, multilingual robustness | ![CCTU](https://img.shields.io/badge/-CCTU-orange) ![CORE](https://img.shields.io/badge/-CORE-orange) ![Lost_in_Execution](https://img.shields.io/badge/-Lost_in_Execution-orange) |
 | [**evaluate-safety-alignment**](./evaluate-safety-alignment/) | Trajectory safety, ethical alignment, drift detection | ![StepShield](https://img.shields.io/badge/-StepShield-critical) ![MoralityGym](https://img.shields.io/badge/-MoralityGym-critical) ![AgentDrift](https://img.shields.io/badge/-AgentDrift-critical) |
 | [**evaluate-resilience**](./evaluate-resilience/) | Chaos testing (corrupted-data guardrails, token savings) and red teaming (multi-turn attacks) | ![Chaos](https://img.shields.io/badge/-Chaos_Testing-orange) ![Red_Team](https://img.shields.io/badge/-Red_Teaming-red) ![Evals_1.0](https://img.shields.io/badge/-Strands_Evals_1.0-blue) |
-| [**blog-framework-comparison**](./blog-framework-comparison/) | Code-first comparison: Strands vs PydanticAI vs DeepEval for evaluation | ![Blog](https://img.shields.io/badge/-Blog-yellow) ![Notebook](https://img.shields.io/badge/-Notebook-yellow) |
+| [**blog-framework-comparison**](./00-blog-framework-comparison/) | Code-first comparison: Strands vs PydanticAI vs DeepEval for evaluation | ![Blog](https://img.shields.io/badge/-Blog-yellow) ![Notebook](https://img.shields.io/badge/-Notebook-yellow) |
 
 ---
 
@@ -75,7 +75,7 @@ We evaluated 8 agent frameworks specifically for their ability to support **eval
 - `OPENAI_API_KEY` environment variable (demos use GPT-4o-mini by default)
 - Basic familiarity with AI agents and tool calling
 
-> All demos can be switched to Amazon Bedrock, Anthropic, or Ollama. See [Strands Model Providers](https://strandsagents.com/latest/user-guide/concepts/model-providers/) for configuration.
+> All demos can be switched to Amazon Bedrock, Anthropic, or Ollama. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/sdk/model-providers/) for configuration.
 
 ### Quick Start
 
@@ -86,6 +86,7 @@ cd how-to-evaluate-ai-agents-sample-for-aws
 
 # 2. Install dependencies for a demo
 cd evaluate-with-llm-judges/01-rubric-based-evaluation   # each demo has its own requirements.txt
+uv venv && source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
 
@@ -150,7 +151,7 @@ The [`measure-cost-performance`](./measure-cost-performance/) demos track per-ca
 The evaluation techniques in this repo — trajectory scoring, LLM-as-judge, hallucination detection — apply directly to LangGraph agents. LangGraph supports OpenTelemetry via LangSmith, so trajectory capture works similarly. The demos here are implemented in Strands, but the scoring logic is framework-independent.
 
 **How do I evaluate a PydanticAI agent?**
-PydanticAI has its own `pydantic-evals` library with Datasets and Evaluators. The research techniques in this repo (TRACE, SCOPE, KAMI) can be layered on top. See [`blog-framework-comparison`](./blog-framework-comparison/) for a direct code comparison between Strands and PydanticAI evaluation patterns.
+PydanticAI has its own `pydantic-evals` library with Datasets and Evaluators. The research techniques in this repo (TRACE, SCOPE, KAMI) can be layered on top. See [`blog-framework-comparison`](./00-blog-framework-comparison/) for a direct code comparison between Strands and PydanticAI evaluation patterns.
 
 **How do I evaluate an AutoGen or CrewAI agent?**
 AutoGen and CrewAI score lower on trajectory capture and hook instrumentation (see the scoring table above), which makes fine-grained evaluation harder. The LLM-as-judge and hallucination detection patterns from this repo are still applicable — they only require the agent's final output and intermediate steps as input.
