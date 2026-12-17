@@ -37,7 +37,7 @@ Strands provides `OutputEvaluator` with built-in rubric support and the `Experim
 evaluator = OutputEvaluator(rubric="your criteria...", model=OpenAIModel(model_id="gpt-4o-mini"))
 experiment = Experiment(cases=test_cases, evaluators=[evaluator])
 reports = experiment.run_evaluations(task_function)
-reports[0].display()  # Rich table with scores and reasons
+reports.display()  # Rich table with scores and reasons
 ```
 
 Mix LLM judges with deterministic checks (zero cost) in the same experiment:
@@ -161,7 +161,7 @@ It returns a **score** (0.0-1.0) and a **reason** explaining why.
 ```python
 experiment = Experiment(cases=cases, evaluators=[evaluator])
 reports = experiment.run_evaluations(task_function)
-reports[0].display()  # Rich table
+reports.display()  # Rich table
 ```
 
 ### Step 4: Mix LLM + Deterministic Evaluators
