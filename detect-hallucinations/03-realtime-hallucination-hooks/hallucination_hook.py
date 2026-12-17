@@ -97,7 +97,7 @@ class HallucinationDetector(HookProvider):
         exp = Experiment(cases=[check_case], evaluators=[evaluator])
         reports = exp.run_evaluations(lambda c: response_text)
 
-        score = reports[0].overall_score
+        score = reports.overall_score
         is_grounded = score >= self.threshold
 
         check_result = {

@@ -83,9 +83,8 @@ def run_comparison(model_id: str = "gpt-4o-mini"):
     vague_reports = vague_exp.run_evaluations(task)
 
     vague_scores = {}
-    for case_result in vague_reports[0].cases:
-        name = case_result["case_name"]
-        score = case_result.get("score", 0)
+    for case_result, score in zip(vague_reports.cases, vague_reports.scores):
+        name = case_result["name"]
         vague_scores[name] = score
         print(f"  {name:15} score: {score:.2f}")
 
@@ -99,9 +98,8 @@ def run_comparison(model_id: str = "gpt-4o-mini"):
     specific_reports = specific_exp.run_evaluations(task)
 
     specific_scores = {}
-    for case_result in specific_reports[0].cases:
-        name = case_result["case_name"]
-        score = case_result.get("score", 0)
+    for case_result, score in zip(specific_reports.cases, specific_reports.scores):
+        name = case_result["name"]
         specific_scores[name] = score
         print(f"  {name:15} score: {score:.2f}")
 
