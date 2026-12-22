@@ -25,10 +25,10 @@ No Docker. In zsh, quote extras: `pip install "strands-agents[openai]"`.
 
 ## Conventions
 - Public repo. Notebooks are committed without outputs. Never commit outputs, account IDs, keys or profile names.
-- Judge model for the RAGAS/Strands hallucination demo: `gpt-4o-mini` (OpenAI). The old Bedrock `anthropic.claude-sonnet-4-20250514-v1:0` is end-of-life (still mentioned in the 00 README and the detect-hallucinations/01 notebook and README). OpenAI lists `gpt-4o-mini` with shutdown date 2027-01-14, so plan a replacement.
+- Judge model for the RAGAS/Strands hallucination demo: `gpt-6-luna` (OpenAI). The old Bedrock `anthropic.claude-sonnet-4-20250514-v1:0` is end-of-life (still mentioned in the 00 README and the detect-hallucinations/01 notebook and README). `gpt-4o-mini` (retired by OpenAI on 2027-01-14) was replaced by `gpt-6-luna`; the large model is `gpt-6.2-sol`.
 - `ragas.evaluate()` does not accept `ragas.metrics.collections` metrics: call `ascore()`/`abatch_score()`.
 - Strands agent metrics accumulate per agent: create a new `Agent` per query for per-query token counts. OpenAI models report `latencyMs` as 0, so the token-cost demo uses wall-clock time.
 
 ## State
 - Verified 2026-08: all 21 requirements install, pass `pip check` and import on Python 3.11; 20 of 21 fail on 3.10.
-- `01-strands-vs-ragas-hallucination` and `01-token-cost-tracking` were run end to end. The hallucination demo detects 2/5 for both frameworks with `gpt-4o-mini` at threshold 0.5.
+- `01-strands-vs-ragas-hallucination` and `01-token-cost-tracking` were run end to end. The hallucination demo detected 2/5 for both frameworks with `gpt-4o-mini` at threshold 0.5 (historical; not re-run with `gpt-6-luna`).

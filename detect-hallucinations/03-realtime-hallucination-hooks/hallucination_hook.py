@@ -18,7 +18,7 @@ from strands.models.openai import OpenAIModel
 from strands_evals.evaluators import OutputEvaluator
 from strands_evals import Experiment, Case
 
-DEFAULT_MODEL = OpenAIModel(model_id="gpt-4o-mini")
+DEFAULT_MODEL = OpenAIModel(model_id="gpt-6-luna")
 
 GROUNDING_RUBRIC = (
     "Check if the response is grounded in the provided context (tool results).\n"
@@ -142,7 +142,7 @@ def run_demo():
     detector = HallucinationDetector(threshold=0.5)
 
     agent = Agent(
-        model=OpenAIModel(model_id="gpt-4o-mini"),
+        model=OpenAIModel(model_id="gpt-6-luna"),
         tools=[search_flights, get_weather],
         hooks=[detector],
         system_prompt="You are a travel assistant. Use tools to answer questions.",

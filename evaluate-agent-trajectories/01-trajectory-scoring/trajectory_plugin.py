@@ -159,7 +159,7 @@ if __name__ == "__main__":
 
     tracker = TrajectoryPlugin()
     agent = Agent(
-        model=OpenAIModel(model_id="gpt-4o-mini"),
+        model=OpenAIModel(model_id="gpt-6-luna"),
         tools=[search_flights, get_weather, book_hotel, get_currency_exchange],
         hooks=[tracker],
         system_prompt="You are a travel assistant. Use tools to answer questions.",

@@ -34,7 +34,7 @@ source .venv/bin/activate
 pip install "strands-agents[openai]" "strands-agents-evals>=1.0.0" boto3 nest-asyncio
 ```
 
-> Demos default to `gpt-4o-mini` (set `OPENAI_API_KEY`). Switch to Amazon Bedrock with `BedrockModel`; see [Strands Model Providers](https://strandsagents.com/latest/user-guide/concepts/model-providers/).
+> Demos default to `gpt-6-luna` (set `OPENAI_API_KEY`). Switch to Amazon Bedrock with `BedrockModel`; see [Strands Model Providers](https://strandsagents.com/latest/user-guide/concepts/model-providers/).
 
 ---
 
