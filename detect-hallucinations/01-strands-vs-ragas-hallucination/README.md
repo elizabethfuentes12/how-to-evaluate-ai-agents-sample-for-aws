@@ -26,7 +26,7 @@ Strands:  Question + Context + Response + Rubric → LLM Judge → Score (0-1)
 RAGAS:    Response → Claim decomposition → Each claim checked → Faithfulness (0-1)
 ```
 
-Both use OpenAI GPT-4o-mini as the evaluation model.
+Both use OpenAI GPT-6 Luna as the evaluation model.
 
 ## Setup
 
@@ -79,7 +79,7 @@ Case                           Truth           Strands         RAGAS
    RAGAS:   2/5 (40%)
 ```
 
-Output from a real run with `gpt-4o-mini` as judge (Python 3.13, `strands-agents` 1.70.0, `ragas` 0.4.4). A ❌ next to a hallucinated case means it was **not** detected: with `gpt-4o-mini`, both frameworks score the fabricated responses at 0.5 or higher, so the 0.5 threshold misses them. Strands scores vary between runs (0.7 to 0.9 for grounded cases); RAGAS scores did not change between two runs at `temperature=0.0`.
+Output from a real run with `gpt-4o-mini` as judge (a model OpenAI retires on 2027-01-14; not re-run with `gpt-6-luna`) (Python 3.13, `strands-agents` 1.70.0, `ragas` 0.4.4). A ❌ next to a hallucinated case means it was **not** detected: with `gpt-4o-mini`, both frameworks score the fabricated responses at 0.5 or higher, so the 0.5 threshold misses them. Strands scores vary between runs (0.7 to 0.9 for grounded cases); RAGAS scores did not change between two runs at `temperature=0.0`.
 
 *Scores will vary across runs. The key insight is how each framework handles the edge cases.*
 
@@ -94,7 +94,7 @@ from strands.models.openai import OpenAIModel
 
 evaluator = OutputEvaluator(
     rubric="Score 1.0 if grounded in context. Score 0.0 if fabricated.",
-    model=OpenAIModel(model_id="gpt-4o-mini"),
+    model=OpenAIModel(model_id="gpt-6-luna"),
 )
 
 cases = [Case(input=question, expected_output=context)]
@@ -112,7 +112,7 @@ import litellm
 from ragas.llms import llm_factory
 from ragas.metrics.collections import Faithfulness
 
-llm = llm_factory("gpt-4o-mini", provider="litellm", client=litellm.completion)
+llm = llm_factory("gpt-6-luna", provider="litellm", client=litellm.completion)
 
 # Top-level await works in Jupyter; in a script, wrap it in an async function + asyncio.run()
 result = await Faithfulness(llm=llm).ascore(

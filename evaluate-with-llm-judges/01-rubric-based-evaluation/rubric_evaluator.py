@@ -62,7 +62,7 @@ SPECIFIC_RUBRIC = (
 )
 
 
-def run_comparison(model_id: str = "gpt-4o-mini"):
+def run_comparison(model_id: str = "gpt-6-luna"):
     """Compare vague vs specific rubric on the same responses."""
 
     cases = [

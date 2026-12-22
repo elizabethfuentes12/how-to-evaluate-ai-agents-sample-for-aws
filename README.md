@@ -72,7 +72,7 @@ We evaluated 8 agent frameworks specifically for their ability to support **eval
 ### Prerequisites
 
 - Python 3.11+ installed locally (matplotlib 3.11 and pandas 3.1 no longer install on 3.10)
-- `OPENAI_API_KEY` environment variable (demos use GPT-4o-mini by default)
+- `OPENAI_API_KEY` environment variable (demos use GPT-6 Luna by default)
 - Basic familiarity with AI agents and tool calling
 
 > All demos can be switched to Amazon Bedrock, Anthropic, or Ollama. See [Strands Model Providers](https://strandsagents.com/latest/user-guide/concepts/model-providers/) for configuration.

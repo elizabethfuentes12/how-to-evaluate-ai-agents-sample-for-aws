@@ -11,7 +11,7 @@ Based on: VISTA (arxiv.org/abs/2510.27052)
 from strands import Agent
 from strands.models.openai import OpenAIModel
 
-MODEL_ID = "gpt-4o-mini"
+MODEL_ID = "gpt-6-luna"
 
 
 def decompose_claims(response: str, model_id: str = MODEL_ID) -> list[str]:

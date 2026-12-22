@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.11+-green.svg?style=flat-square&logo=python)](https://python.org) [![AWS](https://img.shields.io/badge/AWS-Bedrock-orange.svg?style=flat-square&logo=amazon-aws)](https://aws.amazon.com/bedrock/) [![Strands](https://img.shields.io/badge/Strands_Agents-blue.svg?style=flat-square)](https://strandsagents.com)
 
-> **✅ Updated:** This notebook uses **explicit `OpenAIModel`** for Strands Agents to ensure all three frameworks use OpenAI (gpt-4o-mini) for fair comparison. Works in any environment. See [NOTEBOOK_FIX_SUMMARY.md](./NOTEBOOK_FIX_SUMMARY.md) for technical details.
+> **✅ Updated:** This notebook uses **explicit `OpenAIModel`** for Strands Agents to ensure all three frameworks use OpenAI (gpt-6-luna) for fair comparison. Works in any environment. See [NOTEBOOK_FIX_SUMMARY.md](./NOTEBOOK_FIX_SUMMARY.md) for technical details.
 
 You built an AI agent. It calls tools, reasons over data, and produces answers. But **how do you know if it's production-ready?**
 

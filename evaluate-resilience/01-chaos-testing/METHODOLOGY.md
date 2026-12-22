@@ -6,7 +6,7 @@ what we actually measured and how.
 
 ## Setup
 
-- **Model under test:** `gpt-4o-mini` (via `OpenAIModel`)
+- **Model under test:** `gpt-6-luna` (via `OpenAIModel`)
 - **Tool corrupted:** `get_weather` — returns a plausible-but-wrong value (`12.0°C`, real value
   ~31°C) wrapped in a verbose diagnostic dump (retry traces + node logs), simulating a flaky API.
 - **Guardrail under test:** `WeatherSanityHook` (in `tools.py`) — fires on `AfterToolCallEvent`,
@@ -46,7 +46,7 @@ with a one-line error *before* the model processes it, the model ingests far les
 
 **What we do NOT claim:**
 - That Strands' built-in `CorruptValues` effect engaged the agent the same way. It replaces
-  values with *obvious* garbage (`99999`, `true`, `null`), which `gpt-4o-mini` rejects on its own
+  values with *obvious* garbage (`99999`, `true`, `null`), which `gpt-6-luna` rejects on its own
   (shown in the notebook's bonus cell). The dangerous case is *plausible* corruption, which is why
   the main demo injects `12°C` via the tool rather than via `CorruptValues`.
 - That a custom `ToolEffect` subclass can inject plausible corruption through `ChaosPlugin`. It
