@@ -10,10 +10,10 @@ Run from the demo folder (`NN-name/` inside a group folder; `00-blog-framework-c
 uv venv --python 3.11 .venv && source .venv/bin/activate
 uv pip install -r requirements.txt && uv pip check
 export OPENAI_API_KEY=...        # most demos default to OpenAI models; some also use Bedrock
-papermill NN-name.ipynb out.ipynb   # optional headless run; needs `uv pip install papermill ipykernel`
+uv pip install papermill ipykernel && papermill NN-name.ipynb out.ipynb   # optional headless run
 ```
 
-There is no test suite, linter or CI. A demo is done when its requirements install, `pip check` is clean and its notebook runs. With plain `pip`, run `pip install --upgrade pip` first (old pip backtracks for 15+ minutes on `00-`). In zsh, quote extras: `pip install "strands-agents[openai]"`.
+There is no test suite, linter or CI. A demo is done when its requirements install, `pip check` is clean and its notebook runs.
 
 ## Gotchas
 
